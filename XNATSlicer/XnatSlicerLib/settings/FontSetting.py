@@ -63,7 +63,7 @@ class FontSetting(object):
         #--------------------
         # Callbacks
         #--------------------
-        comboBox.connect('currentIndexChanged(const QString&)', 
+        comboBox.connect('currentTextChanged(const QString&)', 
                          self.__onFontSizeChanged)
 
 

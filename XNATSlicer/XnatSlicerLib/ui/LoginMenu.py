@@ -115,7 +115,7 @@ class LoginMenu(qt.QWidget):
         self.passwordLine.setObjectName("XnatPasswordLine")
         self.passwordLine.connect('returnPressed()', 
                                   self.simulateLoginClicked)
-        self.hostDropdown.connect('currentIndexChanged(const QString&)', 
+        self.hostDropdown.connect('currentTextChanged(const QString&)', 
                                   self.__onHostSelected)
         self.manageHostsButton.connect('pressed()', 
                                        self.__onManageHostsButtonClicked)

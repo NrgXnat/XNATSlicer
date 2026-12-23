@@ -10,7 +10,7 @@ __status__ = "Production"
 
 
 # python
-import imp
+import importlib.util
 import os
 import inspect
 import sys
@@ -193,10 +193,11 @@ class XnatSlicerWidget:
       p = os.path.dirname(filePath)
       if not sys.path.__contains__(p):
         sys.path.insert(0,p)
-      fp = open(filePath, "r")
-      globals()[moduleName] = imp.load_module(
-          moduleName, fp, filePath, ('.py', 'r', imp.PY_SOURCE))
-      fp.close()
+      spec = importlib.util.spec_from_file_location(moduleName, filePath)
+      module = importlib.util.module_from_spec(spec)
+      sys.modules[moduleName] = module
+      spec.loader.exec_module(module)
+      globals()[moduleName] = module
 
 
       
